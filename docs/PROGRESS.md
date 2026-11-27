@@ -50,6 +50,11 @@
   `--no-ff`; CI on `main` is green. The clock-change symptom does not occur here (ADR-0015).
 - `release/1.0` was not moved.
 
+## Changes after 1.0.0
+- **Retry 429 "Too Many Requests"** (`fix/retry-429`, ADR-0019): the owner decided that a
+  rate-limited request is retried, waiting the server's `Retry-After` (up to 10 s), instead of
+  showing an error. Same rule in all four apps; API_CONTRACT §4 updated.
+
 ## Notes for the next session
 - Real Open-Meteo responses are in `docs/api/samples/`.
 - Flutter **3.50.0** (Dart 3.14.0), pinned in CI (`FLUTTER_VERSION`). In cloud sessions:

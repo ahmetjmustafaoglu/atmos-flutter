@@ -3,6 +3,11 @@
 All notable changes to Atmos for Flutter. The format follows
 [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+### Changed
+- Short rate limits from Open-Meteo (HTTP 429) are retried, waiting the `Retry-After` the server
+  asks for (up to 10 s), instead of showing an error.
+
 ## [1.0.0] — 2026-11-12
 The first release, with the same features as the Android, iOS and React Native apps (PRD v1.0).
 Built with Flutter 3.50.0 (Dart 3.14.0).
