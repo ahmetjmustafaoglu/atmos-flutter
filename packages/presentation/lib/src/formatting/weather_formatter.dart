@@ -28,11 +28,8 @@ final class WeatherFormatter {
         ..maximumFractionDigits = 1
         ..minimumFractionDigits = 1,
       _percent = NumberFormat.percentPattern(languageCode),
-      // Latin digits in times too. intl's own `ar` data already uses them, but in the app
-      // Flutter's Material localizations load their own date data, where `ar` writes ٧:٢٩. The
-      // Arabic screenshots found it (step 07); a test now loads that data first.
-      _time = DateFormat.jm(languageCode)..useNativeDigits = false,
-      _weekday = DateFormat.EEEE(languageCode)..useNativeDigits = false;
+      _time = DateFormat.jm(languageCode),
+      _weekday = DateFormat.EEEE(languageCode);
 
   final Duration utcOffset;
   final NumberFormat _whole;
