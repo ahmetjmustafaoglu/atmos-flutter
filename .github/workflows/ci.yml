@@ -6,6 +6,7 @@
 #   journey (profile mode, real API) in en, tr and ar. With "[screenshots]" in the commit
 #   message, the screenshots are committed back (ADR-0018).
 # - ios: the app builds in Release for iOS devices, without code signing.
+# - tasks: the task grader (tasks/README.md): hidden tests against every candidate solution.
 # A failing step turns its log into annotations (scripts/annotate-log.py), so the reason is
 # readable on the run's summary page.
 name: CI
@@ -13,7 +14,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, "step-*", "fix/*"]
+    branches: [main, "step-*", "fix/*", "task/*"]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -164,3 +165,23 @@ jobs:
           cache: true
       - name: Build in Release for iOS devices, without code signing
         run: flutter build ios --release --no-codesign > ios.log 2>&1 || { tail -n 80 ios.log; python3 scripts/annotate-log.py ios.log "iOS build"; exit 1; }
+
+  tasks:
+    name: Task grader (the hidden tests accept every correct fix, reject the rest)
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Get packages (whole workspace)
+        run: flutter pub get
+      - name: Grade task 001 against buggy, hard-coded, reference and alternative code
+        run: tasks/grade.sh > grade.log 2>&1 || { cat grade.log; python3 scripts/annotate-log.py grade.log "Task grader"; exit 1; }
+      - name: Show the grades
+        if: always()
+        run: cat grade.log
