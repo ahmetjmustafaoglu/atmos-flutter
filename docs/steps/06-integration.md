@@ -7,9 +7,9 @@ This step connects them. **View models** (Riverpod `Notifier`s) turn use-case re
 states the views already understand, **containers** connect each view model to its view, and the
 **composition root** hands the real data layer to the presentation layer as `ProviderScope`
 overrides. The same step exists for
-[Android](https://github.com/AhmedJAbuSada/atmos-android/blob/step-06-integration/docs/steps/06-integration.md),
-[iOS](https://github.com/AhmedJAbuSada/atmos-ios/blob/step-06-integration/docs/steps/06-integration.md)
-and [React Native](https://github.com/AhmedJAbuSada/atmos-react-native/blob/step-06-integration/docs/steps/06-integration.md).
+[Android](https://github.com/ahmetjmustafaoglu/atmos-android/blob/step-06-integration/docs/steps/06-integration.md),
+[iOS](https://github.com/ahmetjmustafaoglu/atmos-ios/blob/step-06-integration/docs/steps/06-integration.md)
+and [React Native](https://github.com/ahmetjmustafaoglu/atmos-react-native/blob/step-06-integration/docs/steps/06-integration.md).
 
 ## What this step adds
 

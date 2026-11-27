@@ -45,6 +45,15 @@
 - **Possible improvements:** pass a cancellation token through the domain so a superseded search
   is aborted, not only ignored; a device journey on iOS; branch coverage.
 
+## Hand-over (2026-11-27): branches waiting for CI
+The GitHub account was renamed to `ahmetjmustafaoglu`; old links redirect, and pushes to the old URL still
+work. The session that pushed these could no longer read CI results under the new name, so a
+new session (with the `ahmetjmustafaoglu/atmos-*` repositories selected) must check and merge:
+- `fix/github-name`: links to the new account name, and CI now also runs on `fix/*` branches. Green CI → merge into `main` with `--no-ff`.
+- Not affected by the clock-change bug's symptom: one fixed offset is used for all times (ADR-0015), so displayed days always match the API text.
+
+After merging, move `release/1.0` only if the owner asks: it is the stable 1.0 snapshot.
+
 ## Notes for the next session
 - Real Open-Meteo responses are in `docs/api/samples/`.
 - Flutter **3.50.0** (Dart 3.14.0), pinned in CI (`FLUTTER_VERSION`). In cloud sessions:

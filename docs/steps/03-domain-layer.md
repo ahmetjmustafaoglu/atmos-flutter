@@ -2,9 +2,9 @@
 
 **Branch:** `step-03-domain-layer` · **Previous:** [step 02](02-project-structure.md) · **Next:** [step 04, data layer](04-data-layer.md)
 
-The same rules as the [Android](https://github.com/AhmedJAbuSada/atmos-android/blob/step-03-domain-layer/docs/steps/03-domain-layer.md),
-[iOS](https://github.com/AhmedJAbuSada/atmos-ios/blob/step-03-domain-layer/docs/steps/03-domain-layer.md)
-and [React Native](https://github.com/AhmedJAbuSada/atmos-react-native/blob/step-03-domain-layer/docs/steps/03-domain-layer.md)
+The same rules as the [Android](https://github.com/ahmetjmustafaoglu/atmos-android/blob/step-03-domain-layer/docs/steps/03-domain-layer.md),
+[iOS](https://github.com/ahmetjmustafaoglu/atmos-ios/blob/step-03-domain-layer/docs/steps/03-domain-layer.md)
+and [React Native](https://github.com/ahmetjmustafaoglu/atmos-react-native/blob/step-03-domain-layer/docs/steps/03-domain-layer.md)
 domains, written in pure Dart: no Flutter, no `dart:ui`, no package at all. They run with
 `dart test` on the plain Dart VM: 83 tests in about a second, 99.3% of the lines covered.
 

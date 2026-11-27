@@ -4,7 +4,7 @@
 
 `packages/data` implements the domain's repository interfaces: the Open-Meteo client, the
 mappers, the cache, the saved cities, the settings and the location. It is a port of the
-[React Native data layer](https://github.com/AhmedJAbuSada/atmos-react-native/blob/step-04-data-layer/docs/steps/04-data-layer.md),
+[React Native data layer](https://github.com/ahmetjmustafaoglu/atmos-react-native/blob/step-04-data-layer/docs/steps/04-data-layer.md),
 on the three libraries the owner approved: `package:http`, `shared_preferences` and
 `geolocator`. 76 tests replay the **recorded** samples from `docs/api/samples`; no test touches
 the network. Line coverage is 92.5%, against an 85% gate.

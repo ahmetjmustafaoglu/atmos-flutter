@@ -76,7 +76,7 @@ class AboutScreen extends ConsumerWidget {
   const AboutScreen({required this.version, super.key});
 
   static final dataSourceUrl = Uri.https('open-meteo.com', '/');
-  static final sourceCodeUrl = Uri.https('github.com', '/AhmedJAbuSada/atmos-flutter');
+  static final sourceCodeUrl = Uri.https('github.com', '/ahmetjmustafaoglu/atmos-flutter');
 
   final String version;
 

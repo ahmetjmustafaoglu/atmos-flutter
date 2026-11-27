@@ -5,9 +5,9 @@
 Every screen is a **view of a state value**: a sealed state in, events out. No view model, no
 repository, no navigation yet. A view that can only show what it is given can be built, tested
 and reviewed on its own, in every language and theme. The same step exists for
-[Android](https://github.com/AhmedJAbuSada/atmos-android/blob/step-05-presentation-ui/docs/steps/05-presentation-ui.md),
-[iOS](https://github.com/AhmedJAbuSada/atmos-ios/blob/step-05-presentation-ui/docs/steps/05-presentation-ui.md)
-and [React Native](https://github.com/AhmedJAbuSada/atmos-react-native/blob/step-05-presentation-ui/docs/steps/05-presentation-ui.md).
+[Android](https://github.com/ahmetjmustafaoglu/atmos-android/blob/step-05-presentation-ui/docs/steps/05-presentation-ui.md),
+[iOS](https://github.com/ahmetjmustafaoglu/atmos-ios/blob/step-05-presentation-ui/docs/steps/05-presentation-ui.md)
+and [React Native](https://github.com/ahmetjmustafaoglu/atmos-react-native/blob/step-05-presentation-ui/docs/steps/05-presentation-ui.md).
 
 ## What this step adds
 
