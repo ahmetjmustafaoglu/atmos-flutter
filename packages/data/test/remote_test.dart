@@ -50,6 +50,39 @@ void main() {
       expect(client.urls, hasLength(1));
     });
 
+    test('retries 429 "Too Many Requests" after the Retry-After the server asks for', () async {
+      final (:client, :delays, :get) = run([tooManyRequests('3'), ok('{}')]);
+      expect((await get()).statusCode, 200);
+      expect(client.urls, hasLength(2));
+      expect(delays, const [Duration(seconds: 3)]);
+    });
+
+    test('retries 429 without a usable Retry-After with the normal back-off', () async {
+      final (client: _, :delays, :get) = run([
+        tooManyRequests(),
+        tooManyRequests('Wed, 21 Oct 2026 07:28:00 GMT'),
+        ok('{}'),
+      ]);
+      expect((await get()).statusCode, 200);
+      expect(delays, const [Duration(seconds: 1), Duration(seconds: 2)]);
+    });
+
+    test('given a Retry-After longer than 10 s, then 429 is not retried', () async {
+      final (:client, delays: _, :get) = run([tooManyRequests('60'), ok('{}')]);
+      expect((await get()).statusCode, 429);
+      expect(client.urls, hasLength(1));
+    });
+
+    test('given 429 every time, then the last answer comes back after two retries', () async {
+      final (:client, delays: _, :get) = run([
+        tooManyRequests('1'),
+        tooManyRequests('1'),
+        tooManyRequests('1'),
+      ]);
+      expect((await get()).statusCode, 429);
+      expect(client.urls, hasLength(3));
+    });
+
     test('does not retry a cancellation: the user left', () async {
       final (:client, delays: _, :get) = run([Failure(RequestCancelledException(url))]);
       await expectLater(get(), throwsA(isA<RequestCancelledException>()));
@@ -82,6 +115,14 @@ void main() {
       expect(await client.get(url), const HttpResponse(200, 'hello'));
       expect(seen.method, 'GET');
       expect(seen.headers['User-Agent'], 'Atmos-Test/1.0');
+    });
+
+    test('passes on the Retry-After header', () async {
+      final client = PackageHttpClient(
+        MockClient((_) async => http.Response('{}', 429, headers: {'retry-after': '5'})),
+        userAgent: 'Atmos-Test/1.0',
+      );
+      expect(await client.get(url), const HttpResponse(429, '{}', retryAfter: '5'));
     });
 
     test('decodes the body as UTF-8 even without a charset', () async {

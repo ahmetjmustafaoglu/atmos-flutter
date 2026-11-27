@@ -17,10 +17,11 @@ sealed class Reply {
 }
 
 final class Answer extends Reply {
-  const Answer(this.statusCode, this.body);
+  const Answer(this.statusCode, this.body, {this.retryAfter});
 
   final int statusCode;
   final String body;
+  final String? retryAfter;
 }
 
 final class Failure extends Reply {
@@ -32,6 +33,10 @@ final class Failure extends Reply {
 Reply ok(String body) => Answer(200, body);
 
 Reply status(int code, [String body = '{}']) => Answer(code, body);
+
+/// HTTP 429 "Too Many Requests", with the `Retry-After` header when given.
+Reply tooManyRequests([String? retryAfter]) =>
+    Answer(429, '{"error":true,"reason":"Too many requests"}', retryAfter: retryAfter);
 
 /// What package:http throws when there is no network at all.
 Reply networkError() => Failure(http.ClientException('Failed host lookup'));
@@ -48,7 +53,11 @@ final class ReplayingClient implements HttpClient {
     urls.add(url);
     if (_replies.isEmpty) throw StateError('No reply left for $url');
     return switch (_replies.removeAt(0)) {
-      Answer(:final statusCode, :final body) => HttpResponse(statusCode, body),
+      Answer(:final statusCode, :final body, :final retryAfter) => HttpResponse(
+        statusCode,
+        body,
+        retryAfter: retryAfter,
+      ),
       Failure(:final exception) => throw exception,
     };
   }
