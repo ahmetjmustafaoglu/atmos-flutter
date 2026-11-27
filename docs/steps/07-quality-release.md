@@ -9,9 +9,9 @@ real API in English, Turkish and Arabic. CI records screenshots, and a person lo
 found two bugs that 352 tests had missed. The step also gets the app ready to ship: version, system
 texts in three languages, the privacy manifest, a changelog and a release checklist. The same step
 exists for
-[Android](https://github.com/AhmedJAbuSada/atmos-android/blob/step-07-quality-release/docs/steps/07-quality-release.md),
-[iOS](https://github.com/AhmedJAbuSada/atmos-ios/blob/step-07-quality-release/docs/steps/07-quality-release.md)
-and [React Native](https://github.com/AhmedJAbuSada/atmos-react-native/blob/step-07-quality-release/docs/steps/07-quality-release.md).
+[Android](https://github.com/ahmetjmustafaoglu/atmos-android/blob/step-07-quality-release/docs/steps/07-quality-release.md),
+[iOS](https://github.com/ahmetjmustafaoglu/atmos-ios/blob/step-07-quality-release/docs/steps/07-quality-release.md)
+and [React Native](https://github.com/ahmetjmustafaoglu/atmos-react-native/blob/step-07-quality-release/docs/steps/07-quality-release.md).
 
 ## What this step adds
 

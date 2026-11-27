@@ -75,7 +75,7 @@ void main() {
     expect(app.platform.calls, [
       'openLanguageSettings',
       'openUrl https://open-meteo.com/',
-      'openUrl https://github.com/AhmedJAbuSada/atmos-flutter',
+      'openUrl https://github.com/ahmetjmustafaoglu/atmos-flutter',
     ]);
   });
 

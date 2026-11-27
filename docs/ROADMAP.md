@@ -1,7 +1,7 @@
 # Roadmap — the seven steps
 
 ```bash
-git clone https://github.com/AhmedJAbuSada/atmos-flutter.git
+git clone https://github.com/ahmetjmustafaoglu/atmos-flutter.git
 cd atmos-flutter
 git switch step-02-project-structure   # any step
 ```

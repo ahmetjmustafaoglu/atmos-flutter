@@ -3,9 +3,9 @@
 **Branch:** `step-01-planning` · **Next:** [step 02, project structure](02-project-structure.md)
 
 No code yet, on purpose. This is the fourth codebase for the same product
-([Android](https://github.com/AhmedJAbuSada/atmos-android),
-[iOS](https://github.com/AhmedJAbuSada/atmos-ios),
-[React Native](https://github.com/AhmedJAbuSada/atmos-react-native)), so this step shows how a
+([Android](https://github.com/ahmetjmustafaoglu/atmos-android),
+[iOS](https://github.com/ahmetjmustafaoglu/atmos-ios),
+[React Native](https://github.com/ahmetjmustafaoglu/atmos-react-native)), so this step shows how a
 team adds a second **cross-platform** app to a product that already exists, and how much of the
 earlier work carries over.
 
